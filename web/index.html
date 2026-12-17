@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotizador de Seguro de Vida (Académico)</title>
+  <meta name="description" content="Proyecto académico ENES UMSNH. Cotizador ilustrativo de seguro de vida temporal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#formulario-cotizacion">Saltar al formulario</a>
+
+  <div class="aviso-top" role="status" aria-live="polite">
+    Proyecto académico ENES UMSNH. Caso de estudio inspirado en un seguro de vida de GNP; no afiliado a GNP Seguros. Cifras ilustrativas, no constituyen una oferta.
+  </div>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="etiqueta-superior">ENES UMSNH · Actuaría y Ciencias de Datos</p>
+      <h1>Cotizador de Seguro de Vida</h1>
+      <p class="subtitulo">Calcula una prima ilustrativa de seguro temporal con coberturas de muerte accidental e invalidez, con base en tablas biométricas del caso de estudio.</p>
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a class="nav-link activo" href="index.html">Cotizar</a>
+        <a class="nav-link" href="historial.html">Historial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor principal" id="contenido">
+    <section class="panel panel-formulario" aria-labelledby="titulo-form">
+      <div class="panel-cabecera">
+        <p class="kicker">Datos del solicitante</p>
+        <h2 id="titulo-form">Genera tu cotización</h2>
+        <p class="nota">Completa los campos. La validación se aplica en este formulario y también en el servidor.</p>
+      </div>
+
+      <form id="formulario-cotizacion" novalidate>
+        <div class="campo">
+          <label for="edad">Edad (años)</label>
+          <input id="edad" name="edad" type="number" inputmode="numeric" min="18" max="70" placeholder="Ej. 30" required>
+          <p class="mensaje-campo" id="error-edad"></p>
+        </div>
+
+        <div class="campo">
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Mujer">Mujer</option>
+          </select>
+          <p class="mensaje-campo" id="error-sexo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fumador">¿Fuma?</label>
+          <select id="fumador" name="fumador" required>
+            <option value="">Selecciona una opción</option>
+            <option value="No">No</option>
+            <option value="Si">Sí</option>
+          </select>
+          <p class="mensaje-campo" id="error-fumador"></p>
+        </div>
+
+        <div class="campo">
+          <label for="plazo">Plazo (años)</label>
+          <input id="plazo" name="plazo" type="number" inputmode="numeric" min="1" max="30" placeholder="Ej. 15" required>
+          <p class="mensaje-campo" id="error-plazo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="sumaAsegurada">Suma asegurada (MXN)</label>
+          <input id="sumaAsegurada" name="sumaAsegurada" type="number" inputmode="decimal" min="100000" max="10000000" step="1000" placeholder="Ej. 1000000" required>
+          <p class="mensaje-campo" id="error-sumaAsegurada"></p>
+        </div>
+
+        <div class="acciones-form">
+          <button class="btn btn-primario" id="btn-cotizar" type="submit">Cotizar</button>
+          <button class="btn btn-secundario" id="btn-guardar" type="button" disabled>Guardar cotización</button>
+        </div>
+
+        <p class="mensaje-api" id="mensaje-api" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel panel-resultado" aria-labelledby="titulo-resultado">
+      <div class="panel-cabecera">
+        <p class="kicker">Desglose</p>
+        <h2 id="titulo-resultado">Resultado de la cotización</h2>
+        <p class="nota">Los valores se muestran con formato <strong>es-MX</strong>. El cálculo se realiza con precisión completa y se redondea solo al mostrar.</p>
+      </div>
+
+      <div class="estado-vacio" id="estado-vacio">
+        <p class="estado-titulo">Aún no hay una cotización</p>
+        <p class="estado-texto">Completa el formulario y presiona <strong>Cotizar</strong> para ver el desglose.</p>
+      </div>
+
+      <div class="resultado-contenido oculto" id="resultado-contenido">
+        <div class="resumen-grid">
+          <div class="resumen-item">
+            <span class="resumen-etiqueta">Edad ajustada</span>
+            <strong class="resumen-valor" id="r-edad-ajustada">—</strong>
+          </div>
+          <div class="resumen-item destacado">
+            <span class="resumen-etiqueta">Prima tarifa anual</span>
+            <strong class="resumen-valor" id="r-prima-tarifa-anual">—</strong>
+          </div>
+          <div class="resumen-item destacado">
+            <span class="resumen-etiqueta">Prima mensual (referencia)</span>
+            <strong class="resumen-valor" id="r-prima-mensual">—</strong>
+          </div>
+        </div>
+
+        <div class="tabla-desglose-wrap">
+          <table class="tabla-desglose" aria-label="Desglose de primas">
+            <tbody>
+              <tr>
+                <th scope="row">Prima neta nivelada</th>
+                <td id="r-prima-neta">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Prima muerte accidental</th>
+                <td id="r-prima-muerte-accidental">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Prima invalidez</th>
+                <td id="r-prima-invalidez">—</td>
+              </tr>
+              <tr class="fila-total">
+                <th scope="row">Prima de riesgo</th>
+                <td id="r-prima-riesgo">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="nota-resultado">Prima mensual de referencia = prima tarifa anual / 12 (sin recargo por pago fraccionado).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <p>Proyecto académico ENES UMSNH. Caso de estudio inspirado en un seguro de vida de GNP; no afiliado a GNP Seguros. Cifras ilustrativas, no constituyen una oferta.</p>
+      <p class="pie-secundario">Datos procesados localmente en este entorno de estudio.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

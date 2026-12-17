@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial de Cotizaciones (Académico)</title>
+  <meta name="description" content="Historial de cotizaciones guardadas del cotizador académico ENES UMSNH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-historial">Saltar al contenido</a>
+
+  <div class="aviso-top" role="status" aria-live="polite">
+    Proyecto académico ENES UMSNH. Caso de estudio inspirado en un seguro de vida de GNP; no afiliado a GNP Seguros. Cifras ilustrativas, no constituyen una oferta.
+  </div>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="etiqueta-superior">ENES UMSNH · Actuaría y Ciencias de Datos</p>
+      <h1>Historial de cotizaciones</h1>
+      <p class="subtitulo">Consulta las últimas cotizaciones guardadas en la base de datos local del proyecto.</p>
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Cotizar</a>
+        <a class="nav-link activo" href="historial.html">Historial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor principal principal-historial" id="contenido-historial">
+    <section class="panel panel-historial" aria-labelledby="titulo-historial">
+      <div class="panel-cabecera fila-cabecera">
+        <div>
+          <p class="kicker">Registros guardados</p>
+          <h2 id="titulo-historial">Últimas 50 cotizaciones</h2>
+          <p class="nota">Puedes borrar una cotización con el botón correspondiente.</p>
+        </div>
+        <button class="btn btn-secundario" id="btn-refrescar" type="button">Actualizar</button>
+      </div>
+
+      <p class="mensaje-api" id="mensaje-historial" role="alert" aria-live="polite"></p>
+
+      <div class="tabla-wrap">
+        <table class="tabla-historial" aria-label="Historial de cotizaciones">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Edad</th>
+              <th scope="col">Sexo</th>
+              <th scope="col">Fuma</th>
+              <th scope="col">Plazo</th>
+              <th scope="col">SA (MXN)</th>
+              <th scope="col">Edad aj.</th>
+              <th scope="col">Prima tarifa anual</th>
+              <th scope="col">Mensual</th>
+              <th scope="col">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-historial">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="estado-vacio" id="estado-historial-vacio">
+        <p class="estado-titulo">Sin registros</p>
+        <p class="estado-texto">Aún no hay cotizaciones guardadas. Ve a “Cotizar” y guarda una.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <p>Proyecto académico ENES UMSNH. Caso de estudio inspirado en un seguro de vida de GNP; no afiliado a GNP Seguros. Cifras ilustrativas, no constituyen una oferta.</p>
+      <p class="pie-secundario">Datos almacenados en SQLite local (proyecto académico).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
